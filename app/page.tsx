@@ -52,13 +52,8 @@ export default function HomePage() {
         <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-b from-transparent to-volarex-gray z-10" />
         {/* Contenido */}
         <div className="relative z-20 max-w-5xl mx-auto">
-          <h1 className="mb-4">
-            <span className="block text-6xl md:text-8xl font-extrabold tracking-wide text-volarex-yellow">
-              VOLAREX
-            </span>
-            <span className="mt-3 block text-xl md:text-2xl font-semibold uppercase tracking-[0.2em] text-white">
-              Limpieza con drones y en altura
-            </span>
+          <h1 className="text-6xl md:text-8xl font-extrabold tracking-wide text-volarex-yellow mb-4">
+            VOLAREX
           </h1>
           <p className="text-2xl md:text-3xl text-white/75 mb-10">
             Limpiamos donde otros no llegan
