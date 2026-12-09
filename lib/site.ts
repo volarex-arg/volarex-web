@@ -57,7 +57,7 @@ export function createPageMetadata({
   path,
 }: PageMetadataInput): Metadata {
   const url = path === "/" ? SITE_URL : `${SITE_URL}${path}`
-  const image = `${SITE_URL}/volarex-isologo.jpg`
+  const image = `${SITE_URL}/og-volarex.jpg`
 
   return {
     title,
@@ -75,8 +75,8 @@ export function createPageMetadata({
       images: [
         {
           url: image,
-          width: 4500,
-          height: 4500,
+          width: 1200,
+          height: 630,
           alt: "Volarex",
         },
       ],

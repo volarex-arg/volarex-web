@@ -28,7 +28,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es">
+    <html lang="es-AR">
       <body className={`${inter.className} antialiased`}>
         <StructuredData data={siteJsonLd} />
         {children}

@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import { WHATSAPP_URL } from "@/lib/constants"
+import AutoplayVideo from "@/components/AutoplayVideo"
+import WhatsAppLink from "@/components/WhatsAppLink"
 
 export default function Servicios() {
   return (
@@ -8,7 +9,7 @@ export default function Servicios() {
       {/* Servicios */}
       <section id="servicios" className="pt-11 pb-20 px-6 scroll-mt-24">
         <div className="max-w-6xl mx-auto text-center">
-          <h1 className="text-3xl md:text-4xl tracking-[0.35em] text-[#FFDE05] font-semibold uppercase mb-4">SERVICIOS</h1>
+          <h1 className="text-3xl md:text-4xl tracking-[0.35em] text-volarex-yellow font-semibold uppercase mb-4">SERVICIOS</h1>
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Soluciones para cada necesidad</h2>
           <p className="text-white/70 text-lg md:text-xl mb-12 max-w-3xl mx-auto">
             Trabajamos en: casas, edificios, consorcios, galpones, industrias, depósitos, concesionarios, shoppings y supermercados.
@@ -18,25 +19,21 @@ export default function Servicios() {
             {/* Columna 1 - Edificios */}
             <div className="flex flex-col gap-4">
               <div className="rounded-2xl overflow-hidden aspect-[4/3]">
-                <video
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
+                <AutoplayVideo
+                  src="/casos/video-vidrios.mp4"
+                  poster="/casos/video-vidrios-poster.webp"
                   className="w-full h-full object-cover object-[center_15%]"
-                >
-                  <source src="/casos/video-vidrios.mp4" type="video/mp4" />
-                </video>
+                />
               </div>
-              <div className="bg-[#2a2a2a] rounded-2xl p-6 flex flex-col flex-1">
+              <div className="bg-volarex-carbon rounded-2xl p-6 flex flex-col flex-1">
                 <h3 className="text-2xl font-bold text-white mb-3">Edificios</h3>
                 <Button
                   asChild
-                  className="w-full rounded-full bg-[#FFDE05] text-[#333333] hover:bg-[#FFDE05]/90 font-semibold mt-auto"
+                  className="w-full rounded-full bg-volarex-yellow text-volarex-gray hover:bg-volarex-yellow/90 font-semibold mt-auto"
                 >
-                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                  <WhatsAppLink message="Hola, quiero cotizar la limpieza de un edificio." origin="servicios-edificios">
                     Cotizar
-                  </a>
+                  </WhatsAppLink>
                 </Button>
               </div>
             </div>
@@ -44,25 +41,21 @@ export default function Servicios() {
             {/* Columna 2 - Industrias y Galpones */}
             <div className="flex flex-col gap-4">
               <div className="rounded-2xl overflow-hidden aspect-[4/3]">
-                <video
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
+                <AutoplayVideo
+                  src="/video-fachadas.mp4"
+                  poster="/video-fachadas-poster.webp"
                   className="w-full h-full object-cover object-[center_20%]"
-                >
-                  <source src="/video-fachadas.mp4" type="video/mp4" />
-                </video>
+                />
               </div>
-              <div className="bg-[#2a2a2a] rounded-2xl p-6 flex flex-col flex-1">
+              <div className="bg-volarex-carbon rounded-2xl p-6 flex flex-col flex-1">
                 <h3 className="text-2xl font-bold text-white mb-3">Industrias y Galpones</h3>
                 <Button
                   asChild
-                  className="w-full rounded-full bg-[#FFDE05] text-[#333333] hover:bg-[#FFDE05]/90 font-semibold mt-auto"
+                  className="w-full rounded-full bg-volarex-yellow text-volarex-gray hover:bg-volarex-yellow/90 font-semibold mt-auto"
                 >
-                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                  <WhatsAppLink message="Hola, quiero cotizar la limpieza de una industria o galpón." origin="servicios-industrias">
                     Cotizar
-                  </a>
+                  </WhatsAppLink>
                 </Button>
               </div>
             </div>
@@ -71,22 +64,22 @@ export default function Servicios() {
             <div className="flex flex-col gap-4">
               <div className="relative rounded-2xl overflow-hidden aspect-[4/3]">
                 <Image
-                  src="/limpieza-locales.png"
+                  src="/limpieza-locales.webp"
                   alt="Limpieza profesional de los ventanales de un local comercial"
                   fill
                   sizes="(min-width: 768px) 33vw, 100vw"
                   className="object-cover object-[center_65%]"
                 />
               </div>
-              <div className="bg-[#2a2a2a] rounded-2xl p-6 flex flex-col flex-1">
+              <div className="bg-volarex-carbon rounded-2xl p-6 flex flex-col flex-1">
                 <h3 className="text-2xl font-bold text-white mb-3">Locales Comerciales</h3>
                 <Button
                   asChild
-                  className="w-full rounded-full bg-[#FFDE05] text-[#333333] hover:bg-[#FFDE05]/90 font-semibold mt-auto"
+                  className="w-full rounded-full bg-volarex-yellow text-volarex-gray hover:bg-volarex-yellow/90 font-semibold mt-auto"
                 >
-                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                  <WhatsAppLink message="Hola, quiero cotizar la limpieza de un local comercial." origin="servicios-locales">
                     Cotizar
-                  </a>
+                  </WhatsAppLink>
                 </Button>
               </div>
             </div>
@@ -97,10 +90,10 @@ export default function Servicios() {
       {/* Proceso */}
       <section id="proceso" className="py-20 px-6 scroll-mt-24">
         <div className="max-w-6xl mx-auto text-center">
-          <p className="text-3xl md:text-4xl tracking-[0.35em] text-[#FFDE05] font-semibold uppercase mb-12">PROCESO</p>
+          <p className="text-3xl md:text-4xl tracking-[0.35em] text-volarex-yellow font-semibold uppercase mb-12">PROCESO</p>
           <div className="grid md:grid-cols-3 gap-12">
             <div className="flex flex-col items-center text-center">
-              <div className="w-16 h-16 rounded-full bg-[#FFDE05] text-[#333333] flex items-center justify-center text-2xl font-bold mb-6">
+              <div className="w-16 h-16 rounded-full bg-volarex-yellow text-volarex-gray flex items-center justify-center text-2xl font-bold mb-6">
                 1
               </div>
               <h3 className="text-2xl font-bold text-white mb-3">Contanos el trabajo</h3>
@@ -110,7 +103,7 @@ export default function Servicios() {
             </div>
 
             <div className="flex flex-col items-center text-center">
-              <div className="w-16 h-16 rounded-full bg-[#FFDE05] text-[#333333] flex items-center justify-center text-2xl font-bold mb-6">
+              <div className="w-16 h-16 rounded-full bg-volarex-yellow text-volarex-gray flex items-center justify-center text-2xl font-bold mb-6">
                 2
               </div>
               <h3 className="text-2xl font-bold text-white mb-3">Agendá un turno tentativo</h3>
@@ -118,7 +111,7 @@ export default function Servicios() {
             </div>
 
             <div className="flex flex-col items-center text-center">
-              <div className="w-16 h-16 rounded-full bg-[#FFDE05] text-[#333333] flex items-center justify-center text-2xl font-bold mb-6">
+              <div className="w-16 h-16 rounded-full bg-volarex-yellow text-volarex-gray flex items-center justify-center text-2xl font-bold mb-6">
                 3
               </div>
               <h3 className="text-2xl font-bold text-white mb-3">Coordinamos y ejecutamos</h3>
@@ -130,8 +123,8 @@ export default function Servicios() {
 
       {/* Visita técnica */}
       <section className="py-12 px-6">
-        <div className="max-w-4xl mx-auto bg-[#2a2a2a] rounded-2xl p-10 text-center">
-          <h3 className="text-3xl font-bold text-[#FFDE05] mb-4">Visita técnica</h3>
+        <div className="max-w-4xl mx-auto bg-volarex-carbon rounded-2xl p-10 text-center">
+          <h3 className="text-3xl font-bold text-volarex-yellow mb-4">Visita técnica</h3>
           <p className="text-white/70">
             Evaluamos el lugar, definimos el método de trabajo y revisamos las condiciones de seguridad. Luego te enviamos la cotización por WhatsApp.
           </p>
