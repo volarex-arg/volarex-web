@@ -1,13 +1,13 @@
-import type { Metadata } from "next"
 import Image from "next/image"
+import Link from "next/link"
 import Header from "@/components/Header"
 import Footer from "@/components/Footer"
 import StructuredData from "@/components/StructuredData"
 import { Button } from "@/components/ui/button"
-import { WHATSAPP_URL } from "@/lib/constants"
-import { ORGANIZATION_ID } from "@/lib/site"
+import WhatsAppLink from "@/components/WhatsAppLink"
+import { ORGANIZATION_ID, SITE_URL, createPageMetadata } from "@/lib/site"
 
-const canonicalUrl = "https://www.volarex.com.ar/limpieza-con-drones"
+const canonicalUrl = `${SITE_URL}/limpieza-con-drones`
 
 const serviceJsonLd = {
   "@context": "https://schema.org",
@@ -27,42 +27,12 @@ const serviceJsonLd = {
   },
 }
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Limpieza con drones en Argentina | Volarex",
   description:
     "Servicio profesional de limpieza con drones para edificios, industrias, galpones y superficies de difícil acceso. Operaciones con pilotos habilitados.",
-  alternates: {
-    canonical: canonicalUrl,
-  },
-  openGraph: {
-    title: "Limpieza con drones en Argentina | Volarex",
-    description:
-      "Limpieza técnica con drones para edificios, industrias, galpones y grandes superficies.",
-    url: canonicalUrl,
-    siteName: "Volarex",
-    locale: "es_AR",
-    type: "website",
-    images: [
-      {
-        url: "https://www.volarex.com.ar/limpieza-con-drones-aeronautica.jpg",
-        width: 1284,
-        height: 2267,
-        alt: "Drones realizando una limpieza técnica en la fachada de un edificio",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Limpieza con drones en Argentina | Volarex",
-    description:
-      "Limpieza técnica con drones para edificios, industrias, galpones y grandes superficies.",
-    images: ["https://www.volarex.com.ar/limpieza-con-drones-aeronautica.jpg"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-}
+  path: "/limpieza-con-drones",
+})
 
 const aplicaciones = [
   {
@@ -121,17 +91,31 @@ const preguntas = [
   },
 ]
 
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: preguntas.map((pregunta) => ({
+    "@type": "Question",
+    name: pregunta.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: pregunta.answer,
+    },
+  })),
+}
+
 export default function LimpiezaConDronesPage() {
   return (
-    <div className="min-h-screen bg-[#333333] text-white">
+    <div className="min-h-screen bg-volarex-gray text-white">
       <StructuredData data={serviceJsonLd} />
+      <StructuredData data={faqJsonLd} />
       <Header />
 
       <main>
         <section className="px-6 pb-20 pt-10 md:pb-28 md:pt-16">
           <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[1.05fr_0.95fr]">
             <div>
-              <p className="mb-5 text-sm font-bold uppercase tracking-[0.3em] text-[#FFDE05] md:text-base">
+              <p className="mb-5 text-sm font-bold uppercase tracking-[0.3em] text-volarex-yellow md:text-base">
                 Servicio profesional en Argentina
               </p>
               <h1 className="mb-6 text-4xl font-extrabold leading-tight md:text-6xl">
@@ -144,11 +128,14 @@ export default function LimpiezaConDronesPage() {
                 <Button
                   asChild
                   size="lg"
-                  className="rounded-full bg-[#FFDE05] px-8 font-bold text-[#333333] hover:bg-[#FFDE05]/90"
+                  className="rounded-full bg-volarex-yellow px-8 font-bold text-volarex-gray hover:bg-volarex-yellow/90"
                 >
-                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                  <WhatsAppLink
+                    message="Hola, quiero cotizar una limpieza con drones."
+                    origin="drones-hero"
+                  >
                     Solicitar cotización
-                  </a>
+                  </WhatsAppLink>
                 </Button>
                 <Button
                   asChild
@@ -156,14 +143,14 @@ export default function LimpiezaConDronesPage() {
                   variant="outline"
                   className="rounded-full border-white/30 bg-transparent px-8 text-white hover:bg-white/10 hover:text-white"
                 >
-                  <a href="/trabajos-realizados">Ver trabajos realizados</a>
+                  <Link href="/trabajos-realizados">Ver trabajos realizados</Link>
                 </Button>
               </div>
             </div>
 
             <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/10">
               <Image
-                src="/limpieza-con-drones-aeronautica.jpg"
+                src="/limpieza-con-drones-aeronautica.webp"
                 alt="Drones realizando una limpieza técnica en la fachada de un edificio"
                 fill
                 priority
@@ -175,9 +162,9 @@ export default function LimpiezaConDronesPage() {
           </div>
         </section>
 
-        <section className="border-y border-white/10 bg-[#2a2a2a] px-6 py-16 md:py-20">
+        <section className="border-y border-white/10 bg-volarex-carbon px-6 py-16 md:py-20">
           <div className="mx-auto max-w-4xl text-center">
-            <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-[#FFDE05]">
+            <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-volarex-yellow">
               Tecnología aplicada a la limpieza
             </p>
             <h2 className="mb-6 text-3xl font-bold md:text-4xl">
@@ -192,7 +179,7 @@ export default function LimpiezaConDronesPage() {
         <section className="px-6 py-20 md:py-28">
           <div className="mx-auto max-w-6xl">
             <div className="mx-auto mb-12 max-w-3xl text-center">
-              <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-[#FFDE05]">
+              <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-volarex-yellow">
                 Aplicaciones
               </p>
               <h2 className="text-3xl font-bold md:text-4xl">
@@ -203,9 +190,9 @@ export default function LimpiezaConDronesPage() {
               {aplicaciones.map((aplicacion) => (
                 <article
                   key={aplicacion.title}
-                  className="rounded-2xl border border-white/10 bg-[#2a2a2a] p-7"
+                  className="rounded-2xl border border-white/10 bg-volarex-carbon p-7"
                 >
-                  <h3 className="mb-4 text-2xl font-bold text-[#FFDE05]">
+                  <h3 className="mb-4 text-2xl font-bold text-volarex-yellow">
                     {aplicacion.title}
                   </h3>
                   <p className="leading-relaxed text-white/70">
@@ -217,10 +204,10 @@ export default function LimpiezaConDronesPage() {
           </div>
         </section>
 
-        <section className="bg-[#2a2a2a] px-6 py-20 md:py-28">
+        <section className="bg-volarex-carbon px-6 py-20 md:py-28">
           <div className="mx-auto max-w-6xl">
             <div className="mb-12 max-w-3xl">
-              <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-[#FFDE05]">
+              <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-volarex-yellow">
                 Por qué elegir este método
               </p>
               <h2 className="text-3xl font-bold md:text-4xl">
@@ -230,7 +217,7 @@ export default function LimpiezaConDronesPage() {
             <div className="grid gap-10 md:grid-cols-3">
               {beneficios.map((beneficio) => (
                 <article key={beneficio.number}>
-                  <p className="mb-5 text-4xl font-extrabold text-[#FFDE05]">
+                  <p className="mb-5 text-4xl font-extrabold text-volarex-yellow">
                     {beneficio.number}
                   </p>
                   <h3 className="mb-3 text-2xl font-bold">{beneficio.title}</h3>
@@ -246,7 +233,7 @@ export default function LimpiezaConDronesPage() {
         <section className="px-6 py-20 md:py-28">
           <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2 md:items-start">
             <div>
-              <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-[#FFDE05]">
+              <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-volarex-yellow">
                 Cómo trabajamos
               </p>
               <h2 className="mb-6 text-3xl font-bold md:text-4xl">
@@ -257,27 +244,27 @@ export default function LimpiezaConDronesPage() {
               </p>
               <Button
                 asChild
-                className="rounded-full bg-[#FFDE05] px-7 font-bold text-[#333333] hover:bg-[#FFDE05]/90"
+                className="rounded-full bg-volarex-yellow px-7 font-bold text-volarex-gray hover:bg-volarex-yellow/90"
               >
-                <a href="/contacto">Coordinar una visita técnica</a>
+                <Link href="/contacto">Coordinar una visita técnica</Link>
               </Button>
             </div>
 
             <ol className="space-y-5">
-              <li className="rounded-2xl border border-white/10 bg-[#2a2a2a] p-6">
-                <p className="mb-2 font-bold text-[#FFDE05]">01 · Información inicial</p>
+              <li className="rounded-2xl border border-white/10 bg-volarex-carbon p-6">
+                <p className="mb-2 font-bold text-volarex-yellow">01 · Información inicial</p>
                 <p className="text-white/70">
                   Nos compartís la ubicación y fotos o videos del trabajo.
                 </p>
               </li>
-              <li className="rounded-2xl border border-white/10 bg-[#2a2a2a] p-6">
-                <p className="mb-2 font-bold text-[#FFDE05]">02 · Evaluación técnica</p>
+              <li className="rounded-2xl border border-white/10 bg-volarex-carbon p-6">
+                <p className="mb-2 font-bold text-volarex-yellow">02 · Evaluación técnica</p>
                 <p className="text-white/70">
                   Analizamos las condiciones y, si es necesario, coordinamos una visita.
                 </p>
               </li>
-              <li className="rounded-2xl border border-white/10 bg-[#2a2a2a] p-6">
-                <p className="mb-2 font-bold text-[#FFDE05]">03 · Planificación y ejecución</p>
+              <li className="rounded-2xl border border-white/10 bg-volarex-carbon p-6">
+                <p className="mb-2 font-bold text-volarex-yellow">03 · Planificación y ejecución</p>
                 <p className="text-white/70">
                   Definimos el método de trabajo y coordinamos la operación para el día acordado.
                 </p>
@@ -286,11 +273,11 @@ export default function LimpiezaConDronesPage() {
           </div>
         </section>
 
-        <section className="border-y border-white/10 bg-[#2a2a2a] px-6 py-16 md:py-20">
+        <section className="border-y border-white/10 bg-volarex-carbon px-6 py-16 md:py-20">
           <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[0.7fr_1.3fr] md:items-center">
             <div className="flex justify-center md:justify-start">
               <Image
-                src="/anac-certificado.png"
+                src="/anac-certificado.webp"
                 alt="Certificación ANAC de Volarex"
                 width={240}
                 height={160}
@@ -299,7 +286,7 @@ export default function LimpiezaConDronesPage() {
               />
             </div>
             <div>
-              <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-[#FFDE05]">
+              <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-volarex-yellow">
                 Seguridad operacional
               </p>
               <h2 className="mb-5 text-3xl font-bold md:text-4xl">
@@ -315,7 +302,7 @@ export default function LimpiezaConDronesPage() {
         <section className="px-6 py-20 md:py-28">
           <div className="mx-auto max-w-4xl">
             <div className="mb-12 text-center">
-              <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-[#FFDE05]">
+              <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-volarex-yellow">
                 Preguntas frecuentes
               </p>
               <h2 className="text-3xl font-bold md:text-4xl">
@@ -326,7 +313,7 @@ export default function LimpiezaConDronesPage() {
               {preguntas.map((pregunta) => (
                 <details
                   key={pregunta.question}
-                  className="group rounded-2xl border border-white/10 bg-[#2a2a2a] p-6"
+                  className="group rounded-2xl border border-white/10 bg-volarex-carbon p-6"
                 >
                   <summary className="cursor-pointer list-none pr-8 text-xl font-bold marker:hidden">
                     {pregunta.question}
@@ -341,21 +328,24 @@ export default function LimpiezaConDronesPage() {
         </section>
 
         <section className="px-6 pb-20 md:pb-28">
-          <div className="mx-auto max-w-4xl rounded-3xl bg-[#FFDE05] p-10 text-center text-[#333333] md:p-14">
+          <div className="mx-auto max-w-4xl rounded-3xl bg-volarex-yellow p-10 text-center text-volarex-gray md:p-14">
             <h2 className="mb-4 text-3xl font-extrabold md:text-4xl">
               ¿Tenés un proyecto de limpieza con drones?
             </h2>
-            <p className="mx-auto mb-8 max-w-2xl text-lg text-[#333333]/75">
+            <p className="mx-auto mb-8 max-w-2xl text-lg text-volarex-gray/75">
               Compartinos la ubicación y algunas imágenes del lugar. Evaluamos el trabajo y te indicamos los próximos pasos.
             </p>
             <Button
               asChild
               size="lg"
-              className="rounded-full bg-[#333333] px-8 font-bold text-white hover:bg-[#333333]/90"
+              className="rounded-full bg-volarex-gray px-8 font-bold text-white hover:bg-volarex-gray/90"
             >
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              <WhatsAppLink
+                message="Hola, quiero cotizar una limpieza con drones."
+                origin="drones-cta-final"
+              >
                 Hablar con Volarex
-              </a>
+              </WhatsAppLink>
             </Button>
           </div>
         </section>

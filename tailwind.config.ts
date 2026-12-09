@@ -13,7 +13,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: 'hsl(var(--background))',
+        // Paleta oficial — Brand Guidelines Volarex 2025
+        volarex: {
+          yellow: '#FFDE05', // Amarillo Volarex (primario)
+          gray: '#333333', // Gris Volarex (primario)
+          carbon: '#1D1D1D', // Gris carbón (secundario)
+          petrol: '#00333A', // Petróleo (secundario)
+        },
+        background:'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
           DEFAULT: 'hsl(var(--card))',

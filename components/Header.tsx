@@ -13,9 +13,9 @@ export default function Header() {
   return (
     <>
       {/* Checkbox oculto que controla el menú — sin JavaScript */}
-      <input type="checkbox" id="menu-toggle" className="peer hidden" />
+      <input type="checkbox" id="menu-toggle" aria-label="Abrir menú" className="peer sr-only" />
 
-      <header className="sticky top-0 bg-[#333333] z-40 relative">
+      <header className="sticky top-0 bg-volarex-gray z-40 relative">
         <div className="relative flex items-center px-6 py-4 max-w-7xl mx-auto">
           {/* Logo */}
           <Link href="/" className="flex items-center" aria-label="Ir al inicio de Volarex">
@@ -43,15 +43,15 @@ export default function Header() {
         </div>
 
         {/* Hamburger — absoluto al borde derecho en mobile */}
-        <label htmlFor="menu-toggle" className="lg:hidden absolute right-4 top-1/2 -translate-y-1/2 text-white p-2 cursor-pointer">
-          <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <label htmlFor="menu-toggle" aria-label="Abrir menú" className="lg:hidden absolute right-4 top-1/2 -translate-y-1/2 text-white p-2 cursor-pointer">
+          <svg aria-hidden="true" className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </label>
       </header>
 
       {/* Menú móvil pantalla completa — visible cuando el checkbox está marcado */}
-      <div className="hidden peer-checked:flex fixed inset-0 bg-[#333333] z-50 flex-col lg:hidden">
+      <div className="hidden peer-checked:flex fixed inset-0 bg-volarex-gray z-50 flex-col lg:hidden">
         {/* Header del menú con logo y botón cerrar */}
         <div className="flex justify-between items-center px-6 py-4 border-b border-white/10">
           <Image
@@ -62,8 +62,8 @@ export default function Header() {
             sizes="68px"
             className="h-[72px] w-auto object-contain"
           />
-          <label htmlFor="menu-toggle" className="text-white p-3 cursor-pointer block">
-            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <label htmlFor="menu-toggle" aria-label="Cerrar menú" className="text-white p-3 cursor-pointer block">
+            <svg aria-hidden="true" className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </label>
@@ -75,7 +75,7 @@ export default function Header() {
             <Link
               key={href}
               href={href}
-              className="text-white text-2xl sm:text-3xl font-bold py-5 sm:py-6 px-8 sm:px-10 border-b border-white/10 block active:text-[#FFDE05]"
+              className="text-white text-2xl sm:text-3xl font-bold py-5 sm:py-6 px-8 sm:px-10 border-b border-white/10 block active:text-volarex-yellow"
             >
               {label}
             </Link>

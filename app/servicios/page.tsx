@@ -11,7 +11,7 @@ export const metadata = createPageMetadata({
 
 export default function ServiciosPage() {
   return (
-    <div className="min-h-screen bg-[#333333] text-white">
+    <div className="min-h-screen bg-volarex-gray text-white">
       <Header />
 
       <Servicios />
